@@ -15,6 +15,10 @@ datasource db {
 model User {
   id                   String    @id @default(cuid())
   firebaseUid          String?   @unique
+  discordId            String?   @unique // linked Discord account (required before using any CodeXa site)
+  discordUsername      String?
+  discordAvatar        String?
+  discordLinkedAt      DateTime?
   username             String    @unique
   email                String    @unique
   fullName             String?
