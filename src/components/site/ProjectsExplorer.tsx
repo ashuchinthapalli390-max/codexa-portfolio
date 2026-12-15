@@ -257,9 +257,9 @@ export function ProjectsExplorer({ initialTab = "all" }: { initialTab?: Explorer
             title="Our portfolio is being curated"
             text="New case studies are on the way. Meanwhile, tell us about your project and we'll share relevant work directly."
             action={
-              <Link href="/project-request" className="inline-flex items-center gap-2 rounded-full bg-crimson hover:bg-bright-red px-6 py-3 font-orbitron text-[11px] font-bold uppercase tracking-[0.2em] text-white transition">
-                <Sparkles className="w-4 h-4" /> Start a project
-              </Link>
+              <a href="https://contact.codxa-agency.online" className="inline-flex items-center gap-2 rounded-xl bg-crimson hover:bg-bright-red px-6 py-3 font-orbitron text-[11px] font-bold uppercase tracking-[0.2em] text-white transition">
+                <Sparkles className="w-4 h-4" /> Contact us
+              </a>
             }
           />
         ) : filtered.length === 0 ? (

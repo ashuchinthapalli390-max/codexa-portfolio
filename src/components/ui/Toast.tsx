@@ -77,14 +77,14 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               layout
               className={`pointer-events-auto p-4 rounded-xl border backdrop-blur-xl shadow-2xl flex items-start gap-3 transition-colors ${
                 t.type === "success"
-                  ? "bg-emerald-950/80 border-emerald-500/40 text-emerald-100 shadow-[0_0_25px_rgba(16,185,129,0.2)]"
+                  ? "bg-emerald-950/80 border-emerald-500/40 text-emerald-100"
                   : t.type === "error"
-                  ? "bg-red-950/80 border-red-500/40 text-red-100 shadow-[0_0_25px_rgba(239,68,68,0.25)]"
+                  ? "bg-red-950/80 border-red-500/40 text-red-100"
                   : t.type === "warning"
-                  ? "bg-amber-950/80 border-amber-500/40 text-amber-100 shadow-[0_0_25px_rgba(245,158,11,0.2)]"
+                  ? "bg-amber-950/80 border-amber-500/40 text-amber-100"
                   : t.type === "loading"
-                  ? "bg-zinc-950/90 border-red-500/30 text-zinc-200 shadow-[0_0_25px_rgba(220,38,38,0.15)]"
-                  : "bg-zinc-950/80 border-blue-500/40 text-blue-100 shadow-[0_0_25px_rgba(59,130,246,0.2)]"
+                  ? "bg-zinc-950/90 border-red-500/30 text-zinc-200"
+                  : "bg-zinc-950/80 border-blue-500/40 text-blue-100"
               }`}
             >
               {/* Icon */}

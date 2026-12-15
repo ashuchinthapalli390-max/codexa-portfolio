@@ -1,3 +1,4 @@
+import { loginUrl } from "@/lib/site-urls";
 export const siteConfig = {
   brandName: "CODEXA AGENCY",
   tagline: "Where Ideas Become Digital Reality",
@@ -68,7 +69,7 @@ export const siteConfig = {
     github: "https://github.com/codexa-agency",
     privacyPolicy: "/privacy",
     termsOfService: "/terms",
-    login: "/login"
+    login: loginUrl()
   },
 
   images: {
@@ -186,21 +187,11 @@ export const siteConfig = {
   ],
 
   roadmap: [
-    "Python",
-    "Java",
-    "JavaScript",
-    "TypeScript",
-    "React",
-    "Next.js",
-    "AI Coding",
-    "Prompt Engineering",
-    "GitHub",
-    "Deployment",
-    "Hosting",
-    "Real Projects",
-    "Client Work",
-    "Team Collaboration",
-    "Performance Growth"
+    "AI-Powered Full Stack Engineering (FSE)",
+    "Agentic AI & Intelligent Automation (AIA)",
+    "Cyber Defence & Security Engineering (CSE)",
+    "Data Intelligence & Analytics (DIA)",
+    "Cloud & DevOps Engineering (CDE)"
   ],
 
   process: [

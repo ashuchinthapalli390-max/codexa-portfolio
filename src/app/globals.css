@@ -61,12 +61,12 @@
 
   /* Text glow */
   .text-neon-glow {
-    text-shadow: 0 0 10px rgba(255, 30, 60, 0.6), 0 0 22px rgba(255, 30, 60, 0.35);
+    text-shadow: none;
   }
 
   /* Red border neon glow */
   .border-neon-glow {
-    box-shadow: 0 0 16px rgba(217, 4, 41, 0.25), inset 0 0 12px rgba(217, 4, 41, 0.1);
+    box-shadow: none;
   }
 
   .border-neon-glow-hover {
@@ -74,7 +74,7 @@
   }
 
   .border-neon-glow-hover:hover {
-    box-shadow: 0 0 25px rgba(255, 30, 60, 0.4), inset 0 0 15px rgba(255, 30, 60, 0.15);
+    box-shadow: none;
     border-color: rgba(255, 30, 60, 0.6);
     transform: translateY(-2px);
   }
@@ -89,7 +89,7 @@
 
   .cyber-card:hover {
     border-color: rgba(255, 30, 60, 0.5);
-    box-shadow: 0 10px 30px -5px rgba(217, 4, 41, 0.2), 0 0 15px rgba(217, 4, 41, 0.15);
+    box-shadow: none;
     transform: translateY(-3px);
   }
 
@@ -111,7 +111,7 @@
 
   ::-webkit-scrollbar-thumb:hover {
     background: #D90429;
-    box-shadow: 0 0 8px #FF1E3C;
+    box-shadow: none;
   }
 }
 
@@ -130,10 +130,10 @@
 
 @keyframes glow-pulse {
   0%, 100% {
-    box-shadow: 0 0 15px rgba(217, 4, 41, 0.25);
+    box-shadow: none;
   }
   50% {
-    box-shadow: 0 0 30px rgba(255, 30, 60, 0.5), inset 0 0 10px rgba(255, 30, 60, 0.2);
+    box-shadow: none;
   }
 }
 
@@ -149,11 +149,11 @@
 @keyframes neon-flicker {
   0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
     opacity: 0.99;
-    box-shadow: 0 0 15px rgba(255, 30, 60, 0.5);
+    box-shadow: none;
   }
   20%, 24%, 55% {
     opacity: 0.4;
-    box-shadow: 0 0 2px rgba(255, 30, 60, 0.1);
+    box-shadow: none;
   }
 }
 
@@ -231,14 +231,6 @@ html.lenis body {
   background-color: rgba(5, 5, 5, 0.8) !important;
 }
 
-/* Custom cursor (desktop, fine pointer only) */
-html.has-custom-cursor,
-html.has-custom-cursor body,
-html.has-custom-cursor a,
-html.has-custom-cursor button,
-html.has-custom-cursor [role="button"] {
-  cursor: none;
-}
 
 @keyframes scrollcue {
   0% {
@@ -398,7 +390,7 @@ html.has-custom-cursor [role="button"] {
 }
 .cx-console :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea):focus {
   border-color: rgba(255, 30, 60, 0.6);
-  box-shadow: 0 0 0 3px rgba(217, 4, 41, 0.16);
+  box-shadow: none;
   outline: none;
 }
 .cx-console :where(input, textarea)::placeholder {
@@ -470,7 +462,7 @@ html.has-custom-cursor [role="button"] {
   outline-offset: 2px;
 }
 .cx-console .shadow-neon {
-  box-shadow: 0 8px 30px -12px rgba(217, 4, 41, 0.45);
+  box-shadow: none;
 }
 .cx-console ::-webkit-scrollbar {
   width: 8px;
@@ -480,4 +472,28 @@ html.has-custom-cursor [role="button"] {
   background: #232327;
   border: 2px solid #0c0c0e;
   border-radius: 8px;
+}
+
+/* Brand scroll area (sidebars, panels): thin crimson thumb on a transparent track.
+   Uses the standard properties so Chrome, Edge and Firefox all draw the same bar. */
+.cx-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(217, 4, 41, 0.45) transparent;
+  scrollbar-gutter: stable;
+}
+.cx-scroll:hover {
+  scrollbar-color: #d90429 transparent;
+}
+
+/* Mobile safety: nothing may widen the page sideways (clip, unlike hidden, keeps sticky working) */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+img,
+video {
+  max-width: 100%;
 }

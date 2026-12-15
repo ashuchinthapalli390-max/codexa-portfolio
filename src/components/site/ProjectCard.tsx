@@ -27,7 +27,7 @@ export function ProjectCard({ project }: { project: Project }) {
               {project.category}
             </span>
             {project.isMainProject && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-crimson font-mono text-[10px] uppercase tracking-widest text-white shadow-[0_0_14px_rgba(217,4,41,0.5)]">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-crimson font-mono text-[10px] uppercase tracking-widest text-white">
                 <Sparkles className="w-3 h-3" /> Flagship
               </span>
             )}
@@ -122,7 +122,7 @@ export function SpotlightCard({ project }: { project: Project }) {
         </Link>
         <div className="p-7 sm:p-10 flex flex-col justify-center" style={{ transform: "translateZ(30px)" }}>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-crimson font-mono text-[10px] uppercase tracking-widest text-white">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-crimson font-mono text-[10px] uppercase tracking-widest text-white">
               <Sparkles className="w-3 h-3" /> Featured build
             </span>
             <span className="px-2.5 py-1 rounded-full border border-white/15 font-mono text-[10px] uppercase tracking-widest text-white/70">{project.category}</span>
@@ -140,7 +140,7 @@ export function SpotlightCard({ project }: { project: Project }) {
             </div>
           )}
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link href={href} className="inline-flex items-center gap-2 rounded-full bg-crimson hover:bg-bright-red px-6 py-3 font-orbitron text-[11px] font-bold uppercase tracking-[0.2em] text-white transition">
+            <Link href={href} className="inline-flex items-center gap-2 rounded-xl bg-crimson hover:bg-bright-red px-6 py-3 font-orbitron text-[11px] font-bold uppercase tracking-[0.2em] text-white transition">
               Read case study <ArrowUpRight className="w-4 h-4" />
             </Link>
             {project.liveUrl && (

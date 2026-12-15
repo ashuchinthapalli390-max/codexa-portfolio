@@ -51,8 +51,8 @@ function VerifyContent() {
     <div className="min-h-screen bg-[#060606] text-white selection:bg-crimson selection:text-white">
       {/* Background Gradients */}
       <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-crimson/10 rounded-full blur-[140px]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.1),rgba(255,255,255,0))]" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-crimson/10 rounded-full hidden" />
+        <div className="absolute inset-0 hidden bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.1),rgba(255,255,255,0))]" />
       </div>
 
       <div className="relative max-w-4xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
@@ -92,7 +92,7 @@ function VerifyContent() {
             <button
               type="submit"
               disabled={loading || !code.trim()}
-              className="absolute right-2 px-5 py-2.5 rounded-xl bg-crimson hover:bg-bright-red disabled:opacity-50 text-white font-orbitron text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 shadow-lg shadow-crimson/20"
+              className="absolute right-2 px-5 py-2.5 rounded-xl bg-crimson hover:bg-bright-red disabled:opacity-50 text-white font-orbitron text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 shadow-lg"
             >
               {loading ? (
                 <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -109,7 +109,7 @@ function VerifyContent() {
         {searched && (
           <div className="max-w-xl mx-auto">
             {result ? (
-              <div className="rounded-3xl bg-neutral-900/90 border border-emerald-500/40 p-6 sm:p-8 backdrop-blur-xl shadow-[0_0_50px_rgba(16,185,129,0.15)] space-y-6">
+              <div className="rounded-3xl bg-neutral-900/90 border border-emerald-500/40 p-6 sm:p-8 backdrop-blur-xl space-y-6">
                 <div className="flex items-start justify-between border-b border-neutral-800 pb-5">
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
@@ -145,13 +145,25 @@ function VerifyContent() {
                     <span className="text-emerald-400 font-bold">{result.role || result.title || "Core Member"}</span>
                   </div>
                   <div className="p-3.5 rounded-xl bg-neutral-950/60 border border-neutral-800/80">
-                    <span className="text-neutral-500 block text-[10px] uppercase">Department</span>
-                    <span className="text-white">{result.department || "Engineering"}</span>
+                    <span className="text-neutral-500 block text-[10px] uppercase">Track / Department</span>
+                    <span className="text-white">
+                      {result.domainCode ? `[${result.domainCode}] ` : ""}{result.department || "Engineering"}
+                    </span>
                   </div>
                   <div className="p-3.5 rounded-xl bg-neutral-950/60 border border-neutral-800/80">
                     <span className="text-neutral-500 block text-[10px] uppercase">Issue Date</span>
-                    <span className="text-white">{new Date(result.issueDate).toLocaleDateString()}</span>
+                    <span className="text-white">{new Date(result.issueDate).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" })}</span>
                   </div>
+                  {(result.internId || result.duration) && (
+                    <div className="p-3.5 rounded-xl bg-neutral-950/60 border border-neutral-800/80 col-span-2">
+                      <span className="text-neutral-500 block text-[10px] uppercase">Cohort Schedule (Asia/Kolkata)</span>
+                      <span className="text-white">
+                        {result.internId ? `${result.internId} · ` : ""}
+                        {result.duration || "Programme"}
+                        {result.startDate && result.endDate ? ` (${result.startDate} – ${result.endDate})` : ""}
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 <div className="p-4 rounded-xl bg-neutral-950/80 border border-neutral-800 text-[11px] text-neutral-400 space-y-1">

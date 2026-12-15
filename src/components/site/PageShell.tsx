@@ -40,16 +40,16 @@ function Backdrop() {
   return (
     <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
       <div className="absolute inset-0 bg-[#050505]" />
-      <div className="absolute -top-40 right-[-10%] w-[60vw] h-[60vw] rounded-full bg-crimson/[0.12] blur-[140px]" />
-      <div className="absolute bottom-[-20%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-deep-red/30 blur-[160px]" />
+      <div className="absolute -top-40 right-[-10%] w-[60vw] h-[60vw] rounded-full bg-crimson/[0.12] hidden" />
+      <div className="absolute bottom-[-20%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-deep-red/30 hidden" />
 
       {/* gyroscope rings */}
       <div className="absolute top-[8%] right-[-6%] w-[46vw] max-w-[640px] aspect-square" style={{ perspective: 1200 }}>
         <div ref={rings} className="absolute inset-0" style={{ transformStyle: "preserve-3d", transform: "rotateX(62deg)" }}>
-          <div className="absolute inset-0 rounded-full border border-bright-red/25 shadow-[0_0_60px_rgba(217,4,41,0.15)]" />
+          <div className="absolute inset-0 rounded-full border border-bright-red/25" />
           <div className="absolute inset-[12%] rounded-full border border-dashed border-white/10 animate-[spin_40s_linear_infinite]" />
           <div className="absolute inset-[26%] rounded-full border border-bright-red/20 animate-[spin_26s_linear_infinite_reverse]" />
-          <div className="absolute inset-[44%] rounded-full bg-crimson/30 blur-2xl" />
+          <div className="absolute inset-[44%] rounded-full bg-crimson/30 hidden" />
         </div>
       </div>
 

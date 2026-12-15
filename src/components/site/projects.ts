@@ -16,7 +16,8 @@ export async function loadAllProjects(): Promise<Project[]> {
     const prev = map.get(p.id);
     map.set(p.id, prev ? { ...p, isMainProject: prev.isMainProject || p.isMainProject } : p);
   });
-  return Array.from(map.values());
+  // only projects approved for public release
+  return Array.from(map.values()).filter((p) => p.isPublic !== false && !p.isDraft);
 }
 
 export function statusTone(status: string | undefined) {

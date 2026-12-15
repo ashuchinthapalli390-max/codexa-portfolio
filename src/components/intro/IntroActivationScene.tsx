@@ -43,9 +43,9 @@ export function IntroActivationScene({ isReducedMotion = false }: IntroActivatio
             transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
             className="absolute inset-0 rounded-full pointer-events-none"
           >
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#FF1E3C] shadow-[0_0_10px_#FF1E3C]" />
-            <div className="absolute bottom-4 right-6 w-1.5 h-1.5 rounded-full bg-[#D90429] shadow-[0_0_8px_#D90429]" />
-            <div className="absolute top-10 left-4 w-1 h-1 rounded-full bg-white shadow-[0_0_6px_#FFF]" />
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#FF1E3C]" />
+            <div className="absolute bottom-4 right-6 w-1.5 h-1.5 rounded-full bg-[#D90429]" />
+            <div className="absolute top-10 left-4 w-1 h-1 rounded-full bg-white" />
           </motion.div>
         )}
 
@@ -124,7 +124,7 @@ export function IntroActivationScene({ isReducedMotion = false }: IntroActivatio
           initial={{ scale: 0 }}
           animate={{ scale: [0, 1.8, 1] }}
           transition={{ duration: 1.2, ease: "easeOut" }}
-          className="absolute w-3 h-3 rounded-full bg-[#FF1E3C] shadow-[0_0_15px_#FF1E3C]"
+          className="absolute w-3 h-3 rounded-full bg-[#FF1E3C]"
         />
       </div>
 

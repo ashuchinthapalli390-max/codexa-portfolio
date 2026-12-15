@@ -4,6 +4,7 @@ import React, { useRef } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ChevronRight } from "lucide-react";
+import { CONTACT, CONTACT_URL } from "@/config/agency";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -156,25 +157,25 @@ export function CtaBand({
         style={{ transformPerspective: 1200 }}
         className="relative overflow-hidden rounded-[32px] border border-bright-red/30 bg-gradient-to-br from-crimson/25 via-[#0b0b0b] to-[#070707] p-8 sm:p-14"
       >
-        <div className="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-crimson/30 blur-[100px]" />
+        <div className="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-crimson/30 hidden" />
         <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div>
             <h2 className="font-orbitron font-black uppercase text-white text-3xl sm:text-4xl tracking-tight">{title}</h2>
             <p className="mt-3 max-w-xl text-white/60">{text}</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link
-              href="/project-request"
-              className="inline-flex items-center gap-2 rounded-full bg-crimson hover:bg-bright-red px-7 py-3.5 font-orbitron text-xs font-bold uppercase tracking-[0.2em] text-white shadow-[0_0_30px_rgba(217,4,41,0.45)] transition"
+            <a
+              href={`mailto:${CONTACT[1].email}`}
+              className="inline-flex items-center gap-2 rounded-xl bg-crimson hover:bg-bright-red px-7 py-3.5 font-orbitron text-xs font-bold uppercase tracking-[0.2em] text-white transition"
             >
-              Start a Project
-            </Link>
-            <Link
-              href="/#contact"
+              Email Us
+            </a>
+            <a
+              href={CONTACT_URL}
               className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 font-orbitron text-xs font-bold uppercase tracking-[0.2em] text-white hover:border-white/50 transition"
             >
               Contact Us
-            </Link>
+            </a>
           </div>
         </div>
       </motion.div>

@@ -6,6 +6,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { EffectComposer, Bloom, Vignette, Noise, ChromaticAberration } from "@react-three/postprocessing";
 import { BlendFunction, ChromaticAberrationEffect } from "postprocessing";
 import { scrollStore } from "@/lib/scroll-store";
+import { HangingSpider } from "./HangingSpider";
 import {
   coreVertex,
   coreFragment,
@@ -459,7 +460,8 @@ function SceneContents({ mobile, reduced }: { mobile: boolean; reduced: boolean 
 
       <CameraRig mobile={mobile} frozen={reduced} />
 
-      <Core animate={!reduced} />
+      {/* hero: the CodeXa spider hangs where the camera flight begins */}
+      <HangingSpider position={mobile ? [0, 0.6, 0] : [0.5, 1.0, 0]} scale={mobile ? 0.58 : 0.66} still={reduced} />
       <Core position={[0, 0, FINAL_Z]} scale={1.9} animate={!reduced} />
 
       <ParticleField count={mobile ? 2200 : 6000} />

@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import "./globals.css";
 import { ToastProvider } from "@/components/ui/Toast";
-import { AuthProvider } from "@/context/AuthContext";
 import { FirebaseAnalytics } from "@/components/FirebaseAnalytics";
 
 export const metadata: Metadata = {
@@ -39,9 +38,7 @@ export default function RootLayout({
         <link rel="icon" type="image/jpeg" href="/assets/images/logo.jpeg" />
       </head>
       <body className="antialiased selection:bg-crimson selection:text-white bg-[#070707] text-[#F7F7F7]">
-        <AuthProvider>
-          <ToastProvider>{children}</ToastProvider>
-        </AuthProvider>
+        <ToastProvider>{children}</ToastProvider>
         <Suspense fallback={null}>
           <FirebaseAnalytics />
         </Suspense>

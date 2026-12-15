@@ -36,7 +36,7 @@ export function IntroLogoReveal({ isExiting = false }: IntroLogoRevealProps) {
       />
 
       {/* Official CodeXa Circular Emblem */}
-      <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full border-2 border-[rgba(255,30,60,0.6)] bg-[#0A0A0A] overflow-hidden flex items-center justify-center shadow-[0_0_40px_rgba(217,4,41,0.45)]">
+      <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full border-2 border-[rgba(255,30,60,0.6)] bg-[#0A0A0A] overflow-hidden flex items-center justify-center">
         {!logoError ? (
           <img
             src="/assets/images/logo.jpeg"

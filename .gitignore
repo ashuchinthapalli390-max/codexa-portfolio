@@ -55,6 +55,7 @@ next-env.d.ts
 
 # Script backups
 scripts/intern-sync-backup-*.json
+backups/
 
 # Mobile APK builds
 *.apk

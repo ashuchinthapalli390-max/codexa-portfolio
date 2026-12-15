@@ -89,7 +89,7 @@ export function IntroOpeningScene({ isReducedMotion = false }: IntroOpeningScene
         transition={{ duration: 0.8, delay: 0.8 }}
         className="absolute top-6 left-6 sm:top-8 sm:left-10 flex items-center gap-2.5 text-[10px] sm:text-xs font-mono tracking-[0.25em] text-[#D90429]/85 uppercase"
       >
-        <span className="w-1.5 h-1.5 rounded-full bg-[#FF1E3C] animate-pulse shadow-[0_0_8px_#FF1E3C]" />
+        <span className="w-1.5 h-1.5 rounded-full bg-[#FF1E3C] animate-pulse" />
         <span>{hudText}</span>
       </motion.div>
     </div>

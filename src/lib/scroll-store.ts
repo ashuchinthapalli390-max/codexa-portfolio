@@ -19,14 +19,22 @@ type LenisLike = {
   scrollTo: (target: string | number | HTMLElement, opts?: Record<string, unknown>) => void;
 };
 
-/** Smoothly scroll to an element id using Lenis when available. */
-export function scrollToId(id: string, reduced = false) {
+/** Document Y of an element from layout offsets, so scroll-driven 3D transforms on ancestors don't skew it. */
+function layoutTop(el: HTMLElement) {
+  let y = 0;
+  for (let n: HTMLElement | null = el; n; n = n.offsetParent as HTMLElement | null) y += n.offsetTop;
+  return y;
+}
+
+/** Smoothly scroll to an element id using Lenis when available. `offset` keeps it clear of the fixed header. */
+export function scrollToId(id: string, reduced = false, offset = -10) {
   const el = typeof document !== "undefined" ? document.getElementById(id) : null;
   if (!el) return;
+  const y = Math.max(0, layoutTop(el) + offset);
   const lenis = (window as unknown as { __lenis?: LenisLike }).__lenis;
   if (lenis && !reduced) {
-    lenis.scrollTo(el, { offset: -10, duration: 1.6 });
+    lenis.scrollTo(y, { duration: 1.6 });
   } else {
-    el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    window.scrollTo({ top: y, behavior: reduced ? "auto" : "smooth" });
   }
 }

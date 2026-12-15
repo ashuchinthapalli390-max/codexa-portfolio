@@ -72,6 +72,8 @@ model User {
   paymentAttempts       PaymentAttempt[]
   internServicePaymentPaid Boolean @default(false)
   mobileSessions        MobileSession[]
+  idMappings            InternIdMapping[]
+  passwordSetupTokens   PasswordSetupToken[]
 }
 
 // ─── TEAM PROFILES ────────────────────────────────────────────────────────────
@@ -679,10 +681,18 @@ model EmploymentProfile {
   academicBranch     String?   // Branch/Department e.g. "CSE", "AI"
   referenceNumber    String?   // Reference number e.g. "CXA/INT/2026/001"
   phone              String?   // Contact phone number
-  bankAccountMasked  String?   // e.g. "XXXX XXXX 4832"
-  domainId           String?   @map("domain_id")
-  createdAt          DateTime  @default(now())
-  updatedAt          DateTime  @updatedAt
+  bankAccountMasked         String?   // e.g. "XXXX XXXX 4832"
+  domainId                  String?   @map("domain_id")
+  domainCode                String?   @map("domain_code")
+  whatsappNumber            String?   @map("whatsapp_number")
+  provisionalTransfer       Boolean   @default(false) @map("provisional_transfer")
+  transferNote              String?   @map("transfer_note")
+  scheduleTermsApproved     Boolean   @default(false) @map("schedule_terms_approved")
+  completionStatus          String    @default("IN_PROGRESS") @map("completion_status")
+  completionRequirementsMet Boolean   @default(false) @map("completion_requirements_met")
+  completedAt               DateTime? @map("completed_at")
+  createdAt                 DateTime  @default(now())
+  updatedAt                 DateTime  @updatedAt
 
   user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
   trainingDomain TrainingDomain? @relation(fields: [domainId], references: [id], onDelete: SetNull)
@@ -691,6 +701,7 @@ model EmploymentProfile {
   @@index([status])
   @@index([department])
   @@index([domainId])
+  @@index([domainCode])
 }
 
 // ─── PAYROLL RECORDS ──────────────────────────────────────────────────────────
@@ -2029,11 +2040,13 @@ model MobileShowcaseContent {
 
 // ─── TRAINING DOMAINS MASTER DIRECTORY ───────────────────────────────────────
 model TrainingDomain {
-  id             String   @id // e.g. "DOM01", "DOM02", ...
-  code           String   @unique // "FS_AI", "PY", "AIML", "CY2", "PENTEST", "AI9", "ETH", "AG3", "MOBILE", "JAVA", "UIUX", "WEB"
-  name           String   @unique // "Full-Stack Development with AI", etc.
+  id             String   @id // e.g. "TRK01" .. "TRK05"
+  code           String   @unique // "FSE", "AIA", "CSE", "DIA", "CDE"
+  name           String   @unique // "AI-Powered Full Stack Engineering", etc.
   displayName    String   @map("display_name")
-  durationMonths Int      @map("duration_months")
+  trackNumber    String?  @map("track_number") // "TRACK 01" .. "TRACK 05"
+  technologies   String?  @db.Text
+  durationMonths Int      @default(2) @map("duration_months")
   description    String?  @db.Text
   isActive       Boolean  @default(true) @map("is_active")
   createdAt      DateTime @default(now()) @map("created_at")
@@ -2043,6 +2056,85 @@ model TrainingDomain {
   internProfiles EmploymentProfile[]
 
   @@map("training_domains")
+}
+
+// ─── ARCHIVED LEGACY DOMAINS ─────────────────────────────────────────────────
+model ArchivedDomain {
+  id             String   @id
+  code           String   @unique
+  name           String
+  displayName    String   @map("display_name")
+  durationMonths Int      @map("duration_months")
+  description    String?  @db.Text
+  archivedAt     DateTime @default(now()) @map("archived_at")
+  archiveReason  String   @default("RESTRUCTURE_2026_12_REPLACED_BY_5_TRACKS") @map("archive_reason")
+
+  @@map("archived_domains")
+}
+
+// ─── INTERN OLD-TO-NEW ID MAPPINGS ───────────────────────────────────────────
+model InternIdMapping {
+  id                    String   @id
+  userId                String   @map("user_id")
+  oldInternId           String?  @map("old_intern_id")
+  oldCsvInternId        String?  @map("old_csv_intern_id")
+  newInternId           String   @unique @map("new_intern_id")
+  oldDomain             String?  @map("old_domain")
+  newDomainCode         String   @map("new_domain_code")
+  isProvisionalTransfer Boolean  @default(false) @map("is_provisional_transfer")
+  transferFlagNote      String?  @map("transfer_flag_note")
+  migratedAt            DateTime @default(now()) @map("migrated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([oldInternId])
+  @@map("intern_id_mappings")
+}
+
+// ─── ARCHIVED INTERN DIRECTORY SNAPSHOTS ──────────────────────────────────────
+model ArchivedInternRecord {
+  id               String   @id
+  userId           String   @map("user_id")
+  username         String
+  fullName         String?  @map("full_name")
+  email            String
+  oldInternId      String?  @map("old_intern_id")
+  oldCsvInternId   String?  @map("old_csv_intern_id")
+  oldDomain        String?  @map("old_domain")
+  oldDuration      String?  @map("old_duration")
+  college          String?
+  phone            String?
+  paymentReference String?  @map("payment_reference")
+  paymentStatus    String?  @map("payment_status")
+  archiveCategory  String   @map("archive_category")
+  archiveReason    String   @map("archive_reason")
+  snapshotJson     Json     @map("snapshot_json")
+  archivedAt       DateTime @default(now()) @map("archived_at")
+
+  @@index([userId])
+  @@index([oldInternId])
+  @@map("archived_intern_records")
+}
+
+// ─── SECURE SINGLE-USE PASSWORD SETUP TOKENS ─────────────────────────────────
+model PasswordSetupToken {
+  id          String    @id @default(cuid())
+  userId      String    @map("user_id")
+  email       String
+  purpose     String    @default("INTERN_ONBOARDING_SETUP")
+  tokenHash   String    @unique @map("token_hash")
+  expiresAt   DateTime  @map("expires_at")
+  usedAt      DateTime? @map("used_at")
+  revokedAt   DateTime? @map("revoked_at")
+  createdById String?   @map("created_by_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([email])
+  @@map("password_setup_tokens")
 }
 
 // ─── CLASS TO DOMAIN MANY-TO-MANY RELATIONSHIP ──────────────────────────────

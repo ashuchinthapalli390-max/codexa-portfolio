@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useRef } from "react";
-import Link from "next/link";
 import { motion, useScroll, useTransform, useMotionTemplate, useReducedMotion, MotionValue } from "framer-motion";
 import { ArrowDown, ArrowRight, Sparkles, Play } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { INTERNSHIP, CONTACT_URL } from "@/config/agency";
 import { scrollToId } from "@/lib/scroll-store";
 import { ScrollVideo } from "./ScrollVideo";
 
@@ -82,7 +82,7 @@ export function Hero3D({ ready }: { ready: boolean }) {
             <ScrollVideo name="hero-main" />
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/40" />
-          <div className="absolute inset-0 shadow-[inset_0_0_0_1px_rgba(255,30,60,0.35)] rounded-[inherit]" />
+          <div className="absolute inset-0 rounded-[inherit]" />
         </motion.div>
 
         {/* Showreel label on the card */}
@@ -101,7 +101,7 @@ export function Hero3D({ ready }: { ready: boolean }) {
           className="absolute inset-0 z-[3] flex items-center justify-center px-6 pointer-events-none"
           style={{ opacity: stmtOpacity, z: stmtZ, transformPerspective: 1000 }}
         >
-          <h2 className="text-center font-orbitron font-black uppercase text-white text-4xl sm:text-6xl lg:text-8xl leading-[0.95] tracking-tight drop-shadow-[0_10px_40px_rgba(0,0,0,0.8)]">
+          <h2 className="text-center font-orbitron font-black uppercase text-white text-4xl sm:text-6xl lg:text-8xl leading-[0.95] tracking-tight">
             {words.map((w, i) => (
               <span key={i} className={`inline-block mx-2 ${i >= words.length - 2 ? "text-bright-red text-neon-glow" : ""}`}>
                 {w}
@@ -166,14 +166,14 @@ export function Hero3D({ ready }: { ready: boolean }) {
             transition={{ duration: 0.9, delay: 1.05, ease: EASE }}
             className="mt-8 flex flex-wrap items-center gap-3"
           >
-            <Link
-              href="/project-request"
-              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-crimson px-7 py-3.5 font-orbitron text-xs font-bold uppercase tracking-[0.2em] text-white shadow-[0_0_30px_rgba(217,4,41,0.45)] transition-shadow hover:shadow-[0_0_50px_rgba(255,30,60,0.7)]"
+            <a
+              href={CONTACT_URL}
+              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-crimson px-7 py-3.5 font-orbitron text-xs font-bold uppercase tracking-[0.2em] text-white transition-shadow"
             >
               <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
               <Sparkles className="w-4 h-4" />
               Start a Project
-            </Link>
+            </a>
             <button
               onClick={() => scrollToId("about", !!reduced)}
               className="group inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3.5 font-orbitron text-xs font-bold uppercase tracking-[0.2em] text-white backdrop-blur-md transition-colors hover:border-bright-red hover:bg-crimson/10"
@@ -182,10 +182,10 @@ export function Hero3D({ ready }: { ready: boolean }) {
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </button>
             <a
-              href={siteConfig.internshipUrl}
+              href={INTERNSHIP.url}
               className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/60 underline decoration-crimson/60 underline-offset-8 hover:text-white"
             >
-              Join Internship ↗
+              Explore Internships ↗
             </a>
           </motion.div>
 

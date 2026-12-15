@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import type { Project } from "@/lib/data-store";
 import { OFFICIAL_PROJECTS } from "@/config/officialProjects";
+import { LEADERSHIP, CONTACT_URL, leaderUrl } from "@/config/agency";
 import { PageShell } from "@/components/site/PageShell";
 import { CtaBand } from "@/components/site/PageHero";
 import { ProjectCard } from "@/components/site/ProjectCard";
@@ -155,7 +156,7 @@ function CaseStudy({ project, related }: { project: Project; related: Project[] 
             <span className="px-3 py-1 rounded-full border border-white/20 bg-black/40 backdrop-blur-md font-mono text-[10px] uppercase tracking-widest text-white/85">{project.category}</span>
             {project.status && <span className={`px-2.5 py-1 rounded-full border font-mono text-[10px] uppercase tracking-widest ${statusTone(project.status)}`}>{project.status}</span>}
             {project.isMainProject && (
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-crimson font-mono text-[10px] uppercase tracking-widest text-white">
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-crimson font-mono text-[10px] uppercase tracking-widest text-white">
                 <Sparkles className="w-3 h-3" /> Flagship
               </span>
             )}
@@ -172,7 +173,7 @@ function CaseStudy({ project, related }: { project: Project; related: Project[] 
           )}
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.45, ease: EASE }} className="mt-8 flex flex-wrap gap-3">
             {project.liveUrl && (
-              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-crimson hover:bg-bright-red px-6 py-3 font-orbitron text-[11px] font-bold uppercase tracking-[0.2em] text-white shadow-[0_0_30px_rgba(217,4,41,0.45)] transition">
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-crimson hover:bg-bright-red px-6 py-3 font-orbitron text-[11px] font-bold uppercase tracking-[0.2em] text-white transition">
                 Visit live site <ExternalLink className="w-4 h-4" />
               </a>
             )}
@@ -430,10 +431,11 @@ function PersonChip({ name, img, username, role }: { name: string; img?: string 
       </span>
     </span>
   );
-  return username ? (
-    <Link href={`/team/${username}`} className="block rounded-2xl p-1.5 -m-1.5 hover:bg-white/[0.04] transition">
+  const leader = username ? LEADERSHIP.find((l) => l.username === username.toLowerCase()) : undefined;
+  return leader ? (
+    <a href={leaderUrl(leader.slug)} className="block rounded-2xl p-1.5 -m-1.5 hover:bg-white/[0.04] transition">
       {inner}
-    </Link>
+    </a>
   ) : (
     inner
   );
@@ -540,12 +542,12 @@ function NotFound({ slug }: { slug: string }) {
         We couldn&apos;t find a published project at <span className="font-mono text-white/80">/{slug}</span>. It may be a draft or the link may have changed.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Link href="/projects" className="inline-flex items-center gap-2 rounded-full bg-crimson hover:bg-bright-red px-6 py-3 font-orbitron text-[11px] font-bold uppercase tracking-[0.2em] text-white transition">
+        <Link href="/projects" className="inline-flex items-center gap-2 rounded-xl bg-crimson hover:bg-bright-red px-6 py-3 font-orbitron text-[11px] font-bold uppercase tracking-[0.2em] text-white transition">
           <ArrowLeft className="w-4 h-4" /> Browse all work
         </Link>
-        <Link href="/project-request" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 font-orbitron text-[11px] font-bold uppercase tracking-[0.2em] text-white hover:border-white/50 transition">
+        <a href={CONTACT_URL} className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 font-orbitron text-[11px] font-bold uppercase tracking-[0.2em] text-white hover:border-white/50 transition">
           Start a project
-        </Link>
+        </a>
       </div>
     </div>
   );

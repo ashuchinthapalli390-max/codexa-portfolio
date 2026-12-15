@@ -23,8 +23,8 @@ module.exports = {
         mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
       },
       boxShadow: {
-        'neon': '0 0 15px rgba(217, 4, 41, 0.25)',
-        'neon-hover': '0 0 25px rgba(255, 30, 60, 0.4)',
+        'neon': "none",
+        'neon-hover': "none",
       }
     },
   },

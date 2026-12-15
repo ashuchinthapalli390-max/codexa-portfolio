@@ -47,7 +47,7 @@ export function IntroFinalLockup({ isExiting = false }: IntroFinalLockupProps) {
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5 }}
-        className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-[rgba(255,30,60,0.6)] bg-black overflow-hidden mb-4 shadow-[0_0_25px_rgba(217,4,41,0.4)]"
+        className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-[rgba(255,30,60,0.6)] bg-black overflow-hidden mb-4"
       >
         {!logoError ? (
           <img

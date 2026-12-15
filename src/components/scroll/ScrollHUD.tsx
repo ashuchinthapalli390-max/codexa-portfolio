@@ -1,22 +1,13 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { scrollToId } from "@/lib/scroll-store";
+import { NAV } from "@/config/agency";
 
-export const HUD_SECTIONS = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "services", label: "Services" },
-  { id: "reel", label: "Showreel" },
-  { id: "leadership", label: "Team" },
-  { id: "process", label: "Process" },
-  { id: "internship", label: "Internship" },
-  { id: "faq", label: "FAQ" },
-  { id: "contact", label: "Contact" },
-];
+export const HUD_SECTIONS = NAV.map((n) => ({ id: n.id as string, label: n.label.replace(" Us", "").replace("Research & Development", "R&D") }));
 
-/** Top progress bar, side chapter rail and a desktop-only magnetic cursor. */
+/** Top progress bar and side chapter rail. The normal system cursor is used. */
 export function ScrollHUD() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.3 });
@@ -46,7 +37,7 @@ export function ScrollHUD() {
   return (
     <>
       <motion.div
-        className="fixed top-0 left-0 right-0 h-[2px] z-[45] origin-left bg-gradient-to-r from-deep-red via-crimson to-bright-red shadow-[0_0_12px_rgba(255,30,60,0.8)]"
+        className="fixed top-0 left-0 right-0 h-[2px] z-[45] origin-left bg-gradient-to-r from-deep-red via-crimson to-bright-red"
         style={{ scaleX }}
       />
 
@@ -64,15 +55,15 @@ export function ScrollHUD() {
               aria-label={`Go to ${s.label}`}
             >
               <span
-                className={`font-mono text-[10px] uppercase tracking-[0.25em] transition-all duration-300 ${
-                  on ? "text-white opacity-100 translate-x-0" : "text-secondary-text opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0"
+                className={`font-mono text-[10px] uppercase tracking-[0.25em] px-2 py-0.5 rounded bg-black/70 backdrop-blur-sm transition-all duration-300 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 ${
+                  on ? "text-bright-red" : "text-white/80"
                 }`}
               >
                 {String(i + 1).padStart(2, "0")} {s.label}
               </span>
               <span
                 className={`block rounded-full transition-all duration-300 ${
-                  on ? "w-6 h-[3px] bg-bright-red shadow-[0_0_10px_#FF1E3C]" : "w-3 h-[2px] bg-white/30 group-hover:bg-white/70"
+                  on ? "w-6 h-[3px] bg-bright-red" : "w-3 h-[2px] bg-white/30 group-hover:bg-white/70"
                 }`}
               />
             </button>
@@ -81,60 +72,6 @@ export function ScrollHUD() {
         <span className="mt-3 font-mono text-[10px] text-bright-red tracking-widest">{String(pct).padStart(3, "0")}%</span>
       </nav>
 
-      <MagneticCursor />
-    </>
-  );
-}
-
-function MagneticCursor() {
-  const dot = useRef<HTMLDivElement>(null);
-  const ring = useRef<HTMLDivElement>(null);
-  const [enabled, setEnabled] = useState(false);
-
-  useEffect(() => {
-    const fine = window.matchMedia("(pointer: fine)").matches;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!fine || reduced) return;
-    setEnabled(true);
-    document.documentElement.classList.add("has-custom-cursor");
-
-    let x = window.innerWidth / 2,
-      y = window.innerHeight / 2,
-      rx = x,
-      ry = y,
-      hover = false,
-      raf = 0;
-
-    const move = (e: PointerEvent) => {
-      x = e.clientX;
-      y = e.clientY;
-      const t = e.target as HTMLElement | null;
-      hover = !!t?.closest("a, button, [role='button'], input, textarea, select, label");
-    };
-    const loop = () => {
-      rx += (x - rx) * 0.16;
-      ry += (y - ry) * 0.16;
-      if (dot.current) dot.current.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
-      if (ring.current) {
-        ring.current.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%) scale(${hover ? 1.8 : 1})`;
-        ring.current.style.borderColor = hover ? "rgba(255,30,60,0.9)" : "rgba(255,255,255,0.35)";
-      }
-      raf = requestAnimationFrame(loop);
-    };
-    window.addEventListener("pointermove", move, { passive: true });
-    raf = requestAnimationFrame(loop);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("pointermove", move);
-      document.documentElement.classList.remove("has-custom-cursor");
-    };
-  }, []);
-
-  if (!enabled) return null;
-  return (
-    <>
-      <div ref={ring} className="fixed top-0 left-0 z-[100000] pointer-events-none w-9 h-9 rounded-full border transition-[border-color,scale] duration-200 mix-blend-difference" />
-      <div ref={dot} className="fixed top-0 left-0 z-[100000] pointer-events-none w-1.5 h-1.5 rounded-full bg-bright-red shadow-[0_0_10px_#FF1E3C]" />
     </>
   );
 }

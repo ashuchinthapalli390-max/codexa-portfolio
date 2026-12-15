@@ -99,8 +99,8 @@ function MorphCharacterSlot({ targetChar, slotIndex, isReducedMotion }: SlotProp
         }}
         className={`font-orbitron font-black text-2xl sm:text-4xl md:text-5xl lg:text-6xl text-center leading-none transition-colors duration-300 ${
           isLocked
-            ? "text-white drop-shadow-[0_0_25px_rgba(255,30,60,0.85)]"
-            : "text-[#FF1E3C] drop-shadow-[0_0_14px_rgba(217,4,41,0.6)]"
+            ? "text-white"
+            : "text-[#FF1E3C]"
         }`}
         style={{
           fontFamily:
