@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import dynamic from "next/dynamic";
 import "./globals.css";
 import { motion } from "framer-motion";
-import { CodexaCinematicIntro } from "@/components/intro/CodexaCinematicIntro";
+import { LogoIntro } from "@/components/intro/LogoIntro";
 import { Navbar } from "@/components/sections/Navbar";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SmoothScroll } from "@/components/scroll/SmoothScroll";
@@ -36,21 +36,10 @@ const CodexaScene = dynamic(() => import("@/components/three/CodexaScene"), { ss
 export default function Home() {
   const [introActive, setIntroActive] = useState(true);
 
-  useEffect(() => {
-    // skip the intro if it was already watched this session (unless forced)
-    try {
-      const q = new URLSearchParams(window.location.search);
-      const force = q.get("replayIntro") === "1" || q.get("intro") === "force";
-      const seen = sessionStorage.getItem("codexa_intro_seen_v1") === "1" || sessionStorage.getItem("codexa_intro_seen_v2") === "1";
-      if (seen && !force) setIntroActive(false);
-    } catch {
-      // ignore
-    }
-  }, []);
 
   return (
     <div className="relative min-h-screen bg-[#050505] w-full overflow-x-clip">
-      <CodexaCinematicIntro onComplete={() => setIntroActive(false)} />
+      <LogoIntro onComplete={() => setIntroActive(false)} />
 
       {/* fixed WebGL world — the camera flies through it (and past the CodeXa spider) as you scroll */}
       <CodexaScene />
