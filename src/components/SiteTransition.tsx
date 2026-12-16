@@ -22,9 +22,9 @@ function isCodexaHost(u: URL): boolean {
 function siteName(u: URL): string {
   const h = u.hostname.toLowerCase();
   const sub = h.endsWith(".codxa-agency.online") ? h.split(".")[0] : "";
-  const key = sub || { "3001": "main", "3002": "auth", "3003": "dash", "3004": "apply", "3006": "intern" }[u.port] || (h === "codxa-agency.online" ? "main" : "");
+  const key = sub || { "3001": "main", "3002": "auth", "3003": "dash", "3004": "apply", "3006": "intern", "3007": "admin" }[u.port] || (h === "codxa-agency.online" ? "main" : "");
   return (
-    { main: "CodeXa Agency", www: "CodeXa Agency", auth: "CodeXa Sign-in", dash: "CodeXa Workspace", apply: "CodeXa Apply", intern: "CodeXa Intern Portal", contact: "CodeXa Contact" } as Record<string, string>
+    { main: "CodeXa Agency", www: "CodeXa Agency", auth: "CodeXa Sign-in", dash: "CodeXa Workspace", apply: "CodeXa Apply", intern: "CodeXa Intern Portal", admin: "CodeXa Admin", contact: "CodeXa Contact" } as Record<string, string>
   )[key] || "CodeXa";
 }
 
