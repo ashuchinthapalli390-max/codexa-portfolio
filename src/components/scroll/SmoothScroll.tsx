@@ -1,16 +1,19 @@
 "use client";
 
 import { useEffect } from "react";
-import Lenis from "lenis";
 import { scrollStore } from "@/lib/scroll-store";
 
 /**
- * Inertia smooth scrolling (Lenis) + global scroll/pointer store feed.
- * Falls back to native scrolling for reduced-motion users.
+ * Feeds the shared scroll/pointer store (used by the WebGL scene and scroll effects) from the
+ * browser's own scrolling. The site used to hijack the wheel with a smooth-scroll library, which
+ * made scrolling feel stuck on some pages and devices; native scrolling never gets stuck and still
+ * works with every touchpad, mouse wheel, keyboard and phone.
  */
 export function SmoothScroll() {
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let lastY = window.scrollY;
+    let raf = 0;
+    let idleFrames = 0;
 
     const update = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -18,53 +21,43 @@ export function SmoothScroll() {
       scrollStore.progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
     };
 
+    // velocity from how far the page moved each frame; the loop runs only while scrolling
+    const loop = () => {
+      const y = window.scrollY;
+      const delta = y - lastY;
+      lastY = y;
+      scrollStore.velocity += (delta - scrollStore.velocity) * 0.2;
+      update();
+      if (Math.abs(delta) < 0.1) idleFrames++;
+      else idleFrames = 0;
+      if (idleFrames > 30 && Math.abs(scrollStore.velocity) < 0.05) {
+        scrollStore.velocity = 0;
+        raf = 0;
+        return;
+      }
+      scrollStore.velocity *= 0.94;
+      raf = requestAnimationFrame(loop);
+    };
+
+    const onScroll = () => {
+      idleFrames = 0;
+      if (!raf) raf = requestAnimationFrame(loop);
+    };
     const onPointer = (e: PointerEvent) => {
       scrollStore.pointerX = (e.clientX / window.innerWidth) * 2 - 1;
       scrollStore.pointerY = -((e.clientY / window.innerHeight) * 2 - 1);
     };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
     window.addEventListener("pointermove", onPointer, { passive: true });
-
-    if (reduced) {
-      update();
-      window.addEventListener("scroll", update, { passive: true });
-      return () => {
-        window.removeEventListener("scroll", update);
-        window.removeEventListener("pointermove", onPointer);
-      };
-    }
-
-    document.documentElement.classList.remove("scroll-smooth");
-
-    const lenis = new Lenis({
-      // lerp-based smoothing: light and responsive, no long glide after the wheel stops
-      lerp: 0.14,
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.4,
-    });
-    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
-
-    lenis.on("scroll", (l: Lenis) => {
-      update();
-      scrollStore.velocity += (l.velocity - scrollStore.velocity) * 0.2;
-    });
-
-    let raf = 0;
-    const loop = (time: number) => {
-      lenis.raf(time);
-      // decay velocity when idle
-      scrollStore.velocity *= 0.94;
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
     update();
 
     return () => {
-      cancelAnimationFrame(raf);
-      lenis.destroy();
-      delete (window as unknown as { __lenis?: Lenis }).__lenis;
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", update);
       window.removeEventListener("pointermove", onPointer);
-      document.documentElement.classList.add("scroll-smooth");
     };
   }, []);
 

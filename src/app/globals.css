@@ -497,3 +497,60 @@ img,
 video {
   max-width: 100%;
 }
+
+/* Native controls in the CodeXa look (dropdowns, date pickers, checkboxes) — no browser-default UI */
+html {
+  color-scheme: dark;
+  accent-color: #d90429;
+}
+select option,
+select optgroup {
+  background-color: #0f0f10;
+  color: #f7f7f7;
+}
+@supports (appearance: base-select) {
+  select,
+  select::picker(select) {
+    appearance: base-select;
+  }
+  select::picker-icon {
+    color: rgba(255, 255, 255, 0.45);
+    transition: rotate 0.2s ease;
+  }
+  select:open::picker-icon {
+    rotate: 180deg;
+  }
+  select::picker(select) {
+    margin-block: 6px;
+    padding: 6px;
+    max-height: 320px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    background: #0f0f10;
+    color: #f7f7f7;
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 30, 60, 0.08);
+  }
+  select option {
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: transparent;
+    color: rgba(247, 247, 247, 0.8);
+    font-size: 13px;
+  }
+  select option:hover,
+  select option:focus-visible {
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+  }
+  select option:checked {
+    background: rgba(217, 4, 41, 0.18);
+    color: #fff;
+  }
+  select option::checkmark {
+    color: #ff1e3c;
+  }
+  /* selects that draw their own arrow image keep only that one */
+  select[class*="bg-[url"]::picker-icon {
+    display: none;
+  }
+}

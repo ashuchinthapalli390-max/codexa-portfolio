@@ -72,10 +72,26 @@ export default function SiteTransition({ logo }: { logo: string }) {
     // back/forward cache restores the page with the overlay still up
     const onShow = (e: PageTransitionEvent) => e.persisted && setPhase("idle");
 
+    // programmatic redirects (after sign-in, Discord connect, …) get the same hand-off
+    (window as any).__cxaNavigate = (href: string, replace = false) => {
+      const go = () => (replace ? window.location.replace(href) : (window.location.href = href));
+      let url: URL;
+      try {
+        url = new URL(href, window.location.href);
+      } catch {
+        return go();
+      }
+      if (reduced || url.origin === window.location.origin || !isCodexaHost(url)) return go();
+      setLabel(siteName(url));
+      setPhase("leaving");
+      setTimeout(go, LEAVE_MS);
+    };
+
     document.addEventListener("click", onClick);
     window.addEventListener("pageshow", onShow);
     return () => {
       document.removeEventListener("click", onClick);
+      delete (window as any).__cxaNavigate;
       window.removeEventListener("pageshow", onShow);
     };
   }, []);
