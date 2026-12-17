@@ -64,3 +64,15 @@ public/downloads/*.apk
 
 # Scratch test files
 scratch/
+
+# CodeXa Security Guard: deployment-env & real .env files (keep .env.example)
+deployment-env/
+.env
+.env.*
+*.env
+*.env.import
+need.env
+secret*.env
+config*.env
+*.sqlite*
+!.env.example
